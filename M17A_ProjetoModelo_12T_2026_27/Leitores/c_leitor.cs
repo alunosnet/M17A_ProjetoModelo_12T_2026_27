@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
@@ -29,7 +30,17 @@ namespace M17A_ProjetoModelo_12T_2026_27.Leitores
         /// <returns>String vazia se não tiver erros ou mensagem com erros</returns>
         public string ValidarDados()
         {
-            return "";
+            string erros = "";
+            //nome deve ter pelo menos 3 letras
+            if (string.IsNullOrEmpty(nome) || nome.Length < 3)
+                erros += "O nome é obrigatório e deve ter pelo menos 3 letras. ";
+            //o email deve ser no formato blabla@bla.bla
+            if (string.IsNullOrEmpty(email) || email.Contains("@") == false || email.Contains(".") == false)
+                erros += "O email é de preenchimento obrigatório e deve ter um formato email@dominio.pais";
+            //data de nascimento deve ser inferior à data atual
+            if (data_nasc.Date >= DateTime.Now.Date)
+                erros += "A data de nascimento deve ser anterior à data de hoje.";
+            return erros;
         }
         //CRUD
         public void adicionar()
@@ -71,7 +82,8 @@ namespace M17A_ProjetoModelo_12T_2026_27.Leitores
 
         public void apagar()
         {
-            throw new NotImplementedException();
+            string sql = "DELETE FROM Leitores WHERE id=" + id;
+            bd.ExecutarSQL(sql);
         }
 
         public void editar()
@@ -79,9 +91,11 @@ namespace M17A_ProjetoModelo_12T_2026_27.Leitores
             throw new NotImplementedException();
         }
 
-        public void listar()
+        public DataTable listar()
         {
-            throw new NotImplementedException();
+            string sql = "SELECT * FROM Leitores";
+            DataTable dados=bd.consultaSQL(sql);
+            return dados;
         }
 
 

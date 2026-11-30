@@ -17,7 +17,15 @@ namespace M17A_ProjetoModelo_12T_2026_27.Leitores
         {
             InitializeComponent();
             this.bd = bd;
+            AtualizarGrid();
         }
+
+        private void AtualizarGrid()
+        {
+            c_leitor t = new c_leitor(bd);
+            dgv_leitores.DataSource = t.listar();
+        }
+
         /// <summary>
         /// Clique no botão para guardar o leitor na base de dados
         /// </summary>
@@ -43,7 +51,7 @@ namespace M17A_ProjetoModelo_12T_2026_27.Leitores
             //inserir na base de dados
             novo.adicionar();
             //verificar o sucesso da operação
-          
+            AtualizarGrid();
         }
     }
 }

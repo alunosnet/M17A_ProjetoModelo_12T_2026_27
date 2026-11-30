@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Configuration;
+using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
@@ -97,6 +98,19 @@ namespace M17A_ProjetoModelo_12T_2026_27
                 comando.Parameters.AddRange(parametros.ToArray());
             comando.ExecuteNonQuery();
             comando.Dispose();
+        }
+        //Função para executar consulta SQL (SELECT)
+        public DataTable consultaSQL(string sql, List<SqlParameter> parametros = null)
+        {
+            DataTable dados = new DataTable();
+            SqlCommand comando = new SqlCommand(sql, ligacaoBD);
+            if (parametros!=null)
+                comando.Parameters.AddRange(parametros.ToArray());
+            SqlDataReader registos = comando.ExecuteReader();
+            dados.Load(registos);
+            registos.Close();
+            comando.Dispose();
+            return dados;
         }
     }
 }

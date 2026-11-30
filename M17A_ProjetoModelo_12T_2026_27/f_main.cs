@@ -26,6 +26,7 @@ namespace M17A_ProjetoModelo_12T_2026_27
         private void leitoresToolStripMenuItem_Click(object sender, EventArgs e)
         {
             f_leitor f = new f_leitor(bd);
+            
             f.Show();
 
         }

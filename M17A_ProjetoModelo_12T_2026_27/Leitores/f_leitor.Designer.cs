@@ -35,14 +35,14 @@
             this.label2 = new System.Windows.Forms.Label();
             this.tb_email = new System.Windows.Forms.TextBox();
             this.label3 = new System.Windows.Forms.Label();
-            this.dataGridView1 = new System.Windows.Forms.DataGridView();
+            this.dgv_leitores = new System.Windows.Forms.DataGridView();
             this.btn_adicionar = new System.Windows.Forms.Button();
             this.comboBox1 = new System.Windows.Forms.ComboBox();
             this.textBox3 = new System.Windows.Forms.TextBox();
             this.button2 = new System.Windows.Forms.Button();
             this.label4 = new System.Windows.Forms.Label();
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgv_leitores)).BeginInit();
             this.SuspendLayout();
             // 
             // label1
@@ -54,10 +54,10 @@
             this.label1.TabIndex = 0;
             this.label1.Text = "Nome";
             // 
-            // dtb_data_nasc
+            // dtp_data_nasc
             // 
             this.dtp_data_nasc.Location = new System.Drawing.Point(161, 104);
-            this.dtp_data_nasc.Name = "dtb_data_nasc";
+            this.dtp_data_nasc.Name = "dtp_data_nasc";
             this.dtp_data_nasc.Size = new System.Drawing.Size(200, 20);
             this.dtp_data_nasc.TabIndex = 1;
             // 
@@ -95,13 +95,15 @@
             this.label3.TabIndex = 0;
             this.label3.Text = "Data Nascimento";
             // 
-            // dataGridView1
+            // dgv_leitores
             // 
-            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Location = new System.Drawing.Point(50, 177);
-            this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.Size = new System.Drawing.Size(682, 197);
-            this.dataGridView1.TabIndex = 3;
+            this.dgv_leitores.AllowUserToAddRows = false;
+            this.dgv_leitores.AllowUserToDeleteRows = false;
+            this.dgv_leitores.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgv_leitores.Location = new System.Drawing.Point(50, 177);
+            this.dgv_leitores.Name = "dgv_leitores";
+            this.dgv_leitores.Size = new System.Drawing.Size(682, 197);
+            this.dgv_leitores.TabIndex = 3;
             // 
             // btn_adicionar
             // 
@@ -110,7 +112,6 @@
             this.btn_adicionar.Size = new System.Drawing.Size(162, 36);
             this.btn_adicionar.TabIndex = 4;
             this.btn_adicionar.Text = "Adicionar";
-            this.toolTip1.SetToolTip(this.btn_adicionar, "Adicionar à base de dados.");
             this.btn_adicionar.UseVisualStyleBackColor = true;
             this.btn_adicionar.Click += new System.EventHandler(this.btn_adicionar_Click);
             // 
@@ -157,7 +158,7 @@
             this.Controls.Add(this.textBox3);
             this.Controls.Add(this.comboBox1);
             this.Controls.Add(this.btn_adicionar);
-            this.Controls.Add(this.dataGridView1);
+            this.Controls.Add(this.dgv_leitores);
             this.Controls.Add(this.tb_email);
             this.Controls.Add(this.tb_nome);
             this.Controls.Add(this.label3);
@@ -169,7 +170,7 @@
             this.MinimizeBox = false;
             this.Name = "f_leitor";
             this.Text = "Leitores";
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgv_leitores)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -183,7 +184,7 @@
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.TextBox tb_email;
         private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.DataGridView dataGridView1;
+        private System.Windows.Forms.DataGridView dgv_leitores;
         private System.Windows.Forms.Button btn_adicionar;
         private System.Windows.Forms.ComboBox comboBox1;
         private System.Windows.Forms.TextBox textBox3;
