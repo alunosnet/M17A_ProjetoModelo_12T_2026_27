@@ -25,16 +25,25 @@ namespace M17A_ProjetoModelo_12T_2026_27.Leitores
         /// <param name="e"></param>
         private void btn_adicionar_Click(object sender, EventArgs e)
         {
-            c_leitor novo = new c_leitor();
-            
-           // novo.set_nome( tb_nome.Text);
+            c_leitor novo = new c_leitor(bd);
+
             //recolher os dados do form
+            novo.nome = tb_nome.Text;
+            novo.data_nasc = dtp_data_nasc.Value;
+            novo.email = tb_email.Text;
+            novo.estado = true;
             //validar os dados do form
-            //Estabelecer a ligação à base dados
-            //verificar se o email é repetido
+            string erros = novo.ValidarDados();
+            if (string.IsNullOrEmpty(erros) == false)
+            {
+                MessageBox.Show(erros, "Validação dos dados");
+                return;
+            }
+
             //inserir na base de dados
+            novo.adicionar();
             //verificar o sucesso da operação
-            //desligar da base de dados
+          
         }
     }
 }

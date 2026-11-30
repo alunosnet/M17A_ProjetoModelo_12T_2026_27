@@ -32,7 +32,13 @@ namespace M17A_ProjetoModelo_12T_2026_27
             //criar a bd e as tabelas caso não exista
             if (System.IO.File.Exists(CaminhoBD) == false)
                 CriarBD();
-
+            else
+            {
+                //estabelecer a ligação à bd que já existe
+                ligacaoBD = new SqlConnection(strligacao);
+                ligacaoBD.Open();
+                ligacaoBD.ChangeDatabase(this.NomeBD);
+            }
         }
         /// <summary>
         /// Cria a base de dados e as respetivas tabelas
@@ -82,6 +88,15 @@ namespace M17A_ProjetoModelo_12T_2026_27
             comando.ExecuteNonQuery();
             comando.Dispose();
             //criar a tabela emprestimos
+        }
+        //Função para executar consultas de ação (update/delete/insert/create(
+        public void ExecutarSQL(string sql,List<SqlParameter> parametros=null)
+        {
+            SqlCommand comando = new SqlCommand(sql, ligacaoBD);
+            if (parametros != null)
+                comando.Parameters.AddRange(parametros.ToArray());
+            comando.ExecuteNonQuery();
+            comando.Dispose();
         }
     }
 }

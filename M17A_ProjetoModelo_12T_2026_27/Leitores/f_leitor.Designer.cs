@@ -30,7 +30,7 @@
         {
             this.components = new System.ComponentModel.Container();
             this.label1 = new System.Windows.Forms.Label();
-            this.dtb_data_nasc = new System.Windows.Forms.DateTimePicker();
+            this.dtp_data_nasc = new System.Windows.Forms.DateTimePicker();
             this.tb_nome = new System.Windows.Forms.TextBox();
             this.label2 = new System.Windows.Forms.Label();
             this.tb_email = new System.Windows.Forms.TextBox();
@@ -56,10 +56,10 @@
             // 
             // dtb_data_nasc
             // 
-            this.dtb_data_nasc.Location = new System.Drawing.Point(161, 104);
-            this.dtb_data_nasc.Name = "dtb_data_nasc";
-            this.dtb_data_nasc.Size = new System.Drawing.Size(200, 20);
-            this.dtb_data_nasc.TabIndex = 1;
+            this.dtp_data_nasc.Location = new System.Drawing.Point(161, 104);
+            this.dtp_data_nasc.Name = "dtb_data_nasc";
+            this.dtp_data_nasc.Size = new System.Drawing.Size(200, 20);
+            this.dtp_data_nasc.TabIndex = 1;
             // 
             // tb_nome
             // 
@@ -162,7 +162,7 @@
             this.Controls.Add(this.tb_nome);
             this.Controls.Add(this.label3);
             this.Controls.Add(this.label2);
-            this.Controls.Add(this.dtb_data_nasc);
+            this.Controls.Add(this.dtp_data_nasc);
             this.Controls.Add(this.label1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.MaximizeBox = false;
@@ -178,7 +178,7 @@
         #endregion
 
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.DateTimePicker dtb_data_nasc;
+        private System.Windows.Forms.DateTimePicker dtp_data_nasc;
         private System.Windows.Forms.TextBox tb_nome;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.TextBox tb_email;
