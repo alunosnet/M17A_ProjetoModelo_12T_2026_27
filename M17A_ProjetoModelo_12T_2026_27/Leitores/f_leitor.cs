@@ -53,5 +53,79 @@ namespace M17A_ProjetoModelo_12T_2026_27.Leitores
             //verificar o sucesso da operação
             AtualizarGrid();
         }
+        //Botão apagar leitor
+        private void btn_apagar_Click(object sender, EventArgs e)
+        {
+            apagar();
+        }
+        private void apagar()
+        {
+            if (dgv_leitores.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Tem de selecionar o registo a apagar na grelha.");
+                return;
+            }
+            //linha do registo selecionado na grid
+            //id dessa linha
+            int id = int.Parse(dgv_leitores.SelectedRows[0].Cells[0].Value.ToString());
+            //confirmar com o utilizador a operação
+            if (MessageBox.Show("Tem a certeza que pretende eliminar o leitor com o id " + id,
+                "Confirmar o apagar", MessageBoxButtons.YesNo) == DialogResult.No)
+                return;
+            //criar o objeto
+            c_leitor leitor = new c_leitor(bd);
+            //preencher o id do leitor
+            leitor.id = id;
+            //executar a função apagar
+            leitor.apagar();
+            AtualizarGrid();
+        }
+        //Context Menu Editar
+        private void editarToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+        }
+        //Context menu apagar
+        private void apagarToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            apagar();
+        }
+        //Mostrar os dados do leitor selecionado para editar
+        private void mostrar_registo()
+        {
+            int id = int.Parse(dgv_leitores.SelectedRows[0].Cells[0].Value.ToString());
+            c_leitor editar = new c_leitor(bd);
+            DataTable dados = editar.listar(id);
+            //utiliza a primeira linha e o segundo campo do datatable
+            tb_nome.Text = dados.Rows[0][1].ToString();
+            tb_email.Text = dados.Rows[0][2].ToString();
+            dtp_data_nasc.Value = DateTime.Parse(dados.Rows[0][3].ToString());
+            //TODO: falta o estado
+            lb_id.Text = id.ToString();
+        }
+        //Guardar na bd os dados do leitor editado
+        private void guardar_registo()
+        {
+            c_leitor novo = new c_leitor(bd);
+
+            //recolher os dados do form
+            novo.nome = tb_nome.Text;
+            novo.data_nasc = dtp_data_nasc.Value;
+            novo.email = tb_email.Text;
+            novo.estado = true;
+            novo.id = int.Parse(lb_id.Text);
+            //validar os dados do form
+            string erros = novo.ValidarDados();
+            if (string.IsNullOrEmpty(erros) == false)
+            {
+                MessageBox.Show(erros, "Validação dos dados");
+                return;
+            }
+
+            //inserir na base de dados
+            novo.editar();
+            //verificar o sucesso da operação
+            AtualizarGrid();
+        }
     }
 }

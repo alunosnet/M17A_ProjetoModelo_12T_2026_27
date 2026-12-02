@@ -56,6 +56,12 @@
     </Compile>
     <Compile Include="icrud.cs" />
     <Compile Include="Leitores\c_leitor.cs" />
+    <Compile Include="Leitores\f_editar_leitor.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Leitores\f_editar_leitor.Designer.cs">
+      <DependentUpon>f_editar_leitor.cs</DependentUpon>
+    </Compile>
     <Compile Include="Leitores\f_leitor.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -67,6 +73,9 @@
     <Compile Include="Utils.cs" />
     <EmbeddedResource Include="f_main.resx">
       <DependentUpon>f_main.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Leitores\f_editar_leitor.resx">
+      <DependentUpon>f_editar_leitor.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Leitores\f_leitor.resx">
       <DependentUpon>f_leitor.cs</DependentUpon>

@@ -88,13 +88,76 @@ namespace M17A_ProjetoModelo_12T_2026_27.Leitores
 
         public void editar()
         {
-            throw new NotImplementedException();
+            string sql = $@"UPDATE Leitores SET nome=@nome,email=@email,datanascimento=@datanascimento, 
+                        estado=@estado 
+                        WHERE id=@id";
+            //definir os valores dos parâmetros
+            List<SqlParameter> parametros = new List<SqlParameter>();
+            //nome
+            parametros.Add(
+                new SqlParameter()
+                {
+                    ParameterName = "@nome",                    //Nome do parâmetro
+                    SqlDbType = System.Data.SqlDbType.VarChar,    //Tipo de dados na bd
+                    Value = this.nome                             //Valor do parâmetro
+                }
+             );
+            //email
+            parametros.Add(
+                new SqlParameter()
+                {
+                    ParameterName = "@email",                    //Nome do parâmetro
+                    SqlDbType = System.Data.SqlDbType.VarChar,    //Tipo de dados na bd
+                    Value = this.email                             //Valor do parâmetro
+                }
+             );
+            //datanascimento
+            parametros.Add(
+                new SqlParameter()
+                {
+                    ParameterName = "@datanascimento",                    //Nome do parâmetro
+                    SqlDbType = System.Data.SqlDbType.Date,    //Tipo de dados na bd
+                    Value = this.data_nasc                             //Valor do parâmetro
+                }
+             );
+            //estado
+            parametros.Add(
+                new SqlParameter()
+                {
+                    ParameterName = "@estado",                    //Nome do parâmetro
+                    SqlDbType = System.Data.SqlDbType.Bit,    //Tipo de dados na bd
+                    Value = this.estado                             //Valor do parâmetro
+                }
+             );
+            //id
+            parametros.Add(
+                new SqlParameter()
+                {
+                    ParameterName = "@id",                    //Nome do parâmetro
+                    SqlDbType = System.Data.SqlDbType.Int,    //Tipo de dados na bd
+                    Value = this.id                             //Valor do parâmetro
+                }
+             );
+            //executar comando sql na base de dados
+            bd.ExecutarSQL(sql, parametros);
+
         }
 
         public DataTable listar()
         {
             string sql = "SELECT * FROM Leitores";
             DataTable dados=bd.consultaSQL(sql);
+            return dados;
+        }
+        /// <summary>
+        /// Devolve um datatable com os dados do leitor com o id recebido pela função
+        /// </summary>
+        /// <param name="id">id do leitor</param>
+        /// <returns>Datatable com os dados do leitor</returns>
+        public DataTable listar(int id)
+        {
+            string sql = "SELECT * FROM Leitores WHERE id="+id;
+            DataTable dados = bd.consultaSQL(sql);
             return dados;
         }
 
