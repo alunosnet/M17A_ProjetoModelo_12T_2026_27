@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Diagnostics;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -83,7 +84,7 @@ namespace M17A_ProjetoModelo_12T_2026_27.Leitores
         //Context Menu Editar
         private void editarToolStripMenuItem_Click(object sender, EventArgs e)
         {
-
+            mostrar_registo();
         }
         //Context menu apagar
         private void apagarToolStripMenuItem_Click(object sender, EventArgs e)
@@ -96,23 +97,27 @@ namespace M17A_ProjetoModelo_12T_2026_27.Leitores
             int id = int.Parse(dgv_leitores.SelectedRows[0].Cells[0].Value.ToString());
             c_leitor editar = new c_leitor(bd);
             DataTable dados = editar.listar(id);
+            f_editar_leitor f_editar = new f_editar_leitor();
             //utiliza a primeira linha e o segundo campo do datatable
-            tb_nome.Text = dados.Rows[0][1].ToString();
-            tb_email.Text = dados.Rows[0][2].ToString();
-            dtp_data_nasc.Value = DateTime.Parse(dados.Rows[0][3].ToString());
-            //TODO: falta o estado
+            f_editar.tb_nome.Text = dados.Rows[0][1].ToString();
+            f_editar.tb_email.Text = dados.Rows[0][2].ToString();
+            f_editar.dtp_data_nasc.Value = DateTime.Parse(dados.Rows[0][3].ToString());
+            f_editar.chk_estado.Checked = bool.Parse(dados.Rows[0][4].ToString());
             lb_id.Text = id.ToString();
+            if (f_editar.ShowDialog()==DialogResult.OK) 
+                guardar_registo(f_editar);
         }
         //Guardar na bd os dados do leitor editado
-        private void guardar_registo()
+        private void guardar_registo(f_editar_leitor f)
         {
             c_leitor novo = new c_leitor(bd);
-
+            //Debug.Write(f.tb_nome.Text);
+            //return;
             //recolher os dados do form
-            novo.nome = tb_nome.Text;
-            novo.data_nasc = dtp_data_nasc.Value;
-            novo.email = tb_email.Text;
-            novo.estado = true;
+            novo.nome = f.tb_nome.Text;
+            novo.data_nasc = f.dtp_data_nasc.Value;
+            novo.email = f.tb_email.Text;
+            novo.estado = f.chk_estado.Checked;
             novo.id = int.Parse(lb_id.Text);
             //validar os dados do form
             string erros = novo.ValidarDados();
@@ -126,6 +131,14 @@ namespace M17A_ProjetoModelo_12T_2026_27.Leitores
             novo.editar();
             //verificar o sucesso da operação
             AtualizarGrid();
+        }
+        //Pesquisar
+        private void btn_pesquisar_Click(object sender, EventArgs e)
+        {
+            string campo = cmb_pesquisar.Text;
+            string texto = tb_pesquisar.Text;
+            c_leitor pesquisar= new c_leitor(bd);
+
         }
     }
 }

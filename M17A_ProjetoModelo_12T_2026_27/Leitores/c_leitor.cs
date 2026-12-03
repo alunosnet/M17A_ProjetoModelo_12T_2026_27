@@ -161,6 +161,21 @@ namespace M17A_ProjetoModelo_12T_2026_27.Leitores
             return dados;
         }
 
+        public DataTable pesquisar(string campo,string texto)
+        {
+            string sql = $"SELECT * FROM Leitores WHERE {campo} LIKE @pesquisa";
+            List<SqlParameter> parametros = new List<SqlParameter>();
+            //parâmetro pesquisa
+            parametros.Add(
+                new SqlParameter()
+                {
+                    ParameterName="@pesquisa",
+                    SqlDbType = SqlDbType.VarChar,
+                    Value = $"%{texto}%"
+                }
+                );
+            return bd.consultaSQL(sql, parametros);
+        }
 
         /// <summary>
         /// Para mostrar o nome e o id do leitor na combo box

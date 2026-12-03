@@ -36,16 +36,16 @@
             this.tb_email = new System.Windows.Forms.TextBox();
             this.label3 = new System.Windows.Forms.Label();
             this.dgv_leitores = new System.Windows.Forms.DataGridView();
-            this.btn_adicionar = new System.Windows.Forms.Button();
-            this.comboBox1 = new System.Windows.Forms.ComboBox();
-            this.textBox3 = new System.Windows.Forms.TextBox();
-            this.button2 = new System.Windows.Forms.Button();
-            this.label4 = new System.Windows.Forms.Label();
-            this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
-            this.btn_apagar = new System.Windows.Forms.Button();
             this.contextMenuStrip1 = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.editarToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.apagarToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.btn_adicionar = new System.Windows.Forms.Button();
+            this.cmb_pesquisar = new System.Windows.Forms.ComboBox();
+            this.tb_pesquisar = new System.Windows.Forms.TextBox();
+            this.btn_pesquisar = new System.Windows.Forms.Button();
+            this.label4 = new System.Windows.Forms.Label();
+            this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
+            this.btn_apagar = new System.Windows.Forms.Button();
             this.lb_id = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.dgv_leitores)).BeginInit();
             this.contextMenuStrip1.SuspendLayout();
@@ -115,60 +115,6 @@
             this.dgv_leitores.Size = new System.Drawing.Size(682, 197);
             this.dgv_leitores.TabIndex = 3;
             // 
-            // btn_adicionar
-            // 
-            this.btn_adicionar.Location = new System.Drawing.Point(50, 402);
-            this.btn_adicionar.Name = "btn_adicionar";
-            this.btn_adicionar.Size = new System.Drawing.Size(162, 36);
-            this.btn_adicionar.TabIndex = 4;
-            this.btn_adicionar.Text = "Adicionar";
-            this.btn_adicionar.UseVisualStyleBackColor = true;
-            this.btn_adicionar.Click += new System.EventHandler(this.btn_adicionar_Click);
-            // 
-            // comboBox1
-            // 
-            this.comboBox1.FormattingEnabled = true;
-            this.comboBox1.Location = new System.Drawing.Point(161, 150);
-            this.comboBox1.Name = "comboBox1";
-            this.comboBox1.Size = new System.Drawing.Size(200, 21);
-            this.comboBox1.TabIndex = 5;
-            // 
-            // textBox3
-            // 
-            this.textBox3.Location = new System.Drawing.Point(380, 151);
-            this.textBox3.Name = "textBox3";
-            this.textBox3.Size = new System.Drawing.Size(266, 20);
-            this.textBox3.TabIndex = 6;
-            // 
-            // button2
-            // 
-            this.button2.Location = new System.Drawing.Point(664, 151);
-            this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(67, 19);
-            this.button2.TabIndex = 7;
-            this.button2.Text = "button2";
-            this.button2.UseVisualStyleBackColor = true;
-            // 
-            // label4
-            // 
-            this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(47, 150);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(53, 13);
-            this.label4.TabIndex = 8;
-            this.label4.Text = "Pesquisar";
-            // 
-            // btn_apagar
-            // 
-            this.btn_apagar.Location = new System.Drawing.Point(254, 402);
-            this.btn_apagar.Name = "btn_apagar";
-            this.btn_apagar.Size = new System.Drawing.Size(154, 36);
-            this.btn_apagar.TabIndex = 9;
-            this.btn_apagar.Text = "Apagar";
-            this.toolTip1.SetToolTip(this.btn_apagar, "Clique para apagar o registo selecionado.");
-            this.btn_apagar.UseVisualStyleBackColor = true;
-            this.btn_apagar.Click += new System.EventHandler(this.btn_apagar_Click);
-            // 
             // contextMenuStrip1
             // 
             this.contextMenuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
@@ -191,6 +137,65 @@
             this.apagarToolStripMenuItem.Text = "Apagar";
             this.apagarToolStripMenuItem.Click += new System.EventHandler(this.apagarToolStripMenuItem_Click);
             // 
+            // btn_adicionar
+            // 
+            this.btn_adicionar.Location = new System.Drawing.Point(50, 402);
+            this.btn_adicionar.Name = "btn_adicionar";
+            this.btn_adicionar.Size = new System.Drawing.Size(162, 36);
+            this.btn_adicionar.TabIndex = 4;
+            this.btn_adicionar.Text = "Adicionar";
+            this.btn_adicionar.UseVisualStyleBackColor = true;
+            this.btn_adicionar.Click += new System.EventHandler(this.btn_adicionar_Click);
+            // 
+            // cmb_pesquisar
+            // 
+            this.cmb_pesquisar.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmb_pesquisar.FormattingEnabled = true;
+            this.cmb_pesquisar.Items.AddRange(new object[] {
+            "Nome",
+            "Email"});
+            this.cmb_pesquisar.Location = new System.Drawing.Point(161, 150);
+            this.cmb_pesquisar.Name = "cmb_pesquisar";
+            this.cmb_pesquisar.Size = new System.Drawing.Size(200, 21);
+            this.cmb_pesquisar.TabIndex = 5;
+            // 
+            // tb_pesquisar
+            // 
+            this.tb_pesquisar.Location = new System.Drawing.Point(380, 151);
+            this.tb_pesquisar.Name = "tb_pesquisar";
+            this.tb_pesquisar.Size = new System.Drawing.Size(266, 20);
+            this.tb_pesquisar.TabIndex = 6;
+            // 
+            // btn_pesquisar
+            // 
+            this.btn_pesquisar.Location = new System.Drawing.Point(664, 151);
+            this.btn_pesquisar.Name = "btn_pesquisar";
+            this.btn_pesquisar.Size = new System.Drawing.Size(67, 19);
+            this.btn_pesquisar.TabIndex = 7;
+            this.btn_pesquisar.Text = "Pesquisar";
+            this.btn_pesquisar.UseVisualStyleBackColor = true;
+            this.btn_pesquisar.Click += new System.EventHandler(this.btn_pesquisar_Click);
+            // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.Location = new System.Drawing.Point(47, 150);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(53, 13);
+            this.label4.TabIndex = 8;
+            this.label4.Text = "Pesquisar";
+            // 
+            // btn_apagar
+            // 
+            this.btn_apagar.Location = new System.Drawing.Point(254, 402);
+            this.btn_apagar.Name = "btn_apagar";
+            this.btn_apagar.Size = new System.Drawing.Size(154, 36);
+            this.btn_apagar.TabIndex = 9;
+            this.btn_apagar.Text = "Apagar";
+            this.toolTip1.SetToolTip(this.btn_apagar, "Clique para apagar o registo selecionado.");
+            this.btn_apagar.UseVisualStyleBackColor = true;
+            this.btn_apagar.Click += new System.EventHandler(this.btn_apagar_Click);
+            // 
             // lb_id
             // 
             this.lb_id.AutoSize = true;
@@ -207,9 +212,9 @@
             this.Controls.Add(this.lb_id);
             this.Controls.Add(this.btn_apagar);
             this.Controls.Add(this.label4);
-            this.Controls.Add(this.button2);
-            this.Controls.Add(this.textBox3);
-            this.Controls.Add(this.comboBox1);
+            this.Controls.Add(this.btn_pesquisar);
+            this.Controls.Add(this.tb_pesquisar);
+            this.Controls.Add(this.cmb_pesquisar);
             this.Controls.Add(this.btn_adicionar);
             this.Controls.Add(this.dgv_leitores);
             this.Controls.Add(this.tb_email);
@@ -240,9 +245,9 @@
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.DataGridView dgv_leitores;
         private System.Windows.Forms.Button btn_adicionar;
-        private System.Windows.Forms.ComboBox comboBox1;
-        private System.Windows.Forms.TextBox textBox3;
-        private System.Windows.Forms.Button button2;
+        private System.Windows.Forms.ComboBox cmb_pesquisar;
+        private System.Windows.Forms.TextBox tb_pesquisar;
+        private System.Windows.Forms.Button btn_pesquisar;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.ToolTip toolTip1;
         private System.Windows.Forms.Button btn_apagar;
