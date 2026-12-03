@@ -7,7 +7,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace M17A_Prototipo_2025_26_12H
+namespace M17A_ProjetoModelo_12T_2026_27
 {
     public class Impressora
     {

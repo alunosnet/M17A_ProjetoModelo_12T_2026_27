@@ -19,6 +19,8 @@ namespace M17A_ProjetoModelo_12T_2026_27.Leitores
             InitializeComponent();
             this.bd = bd;
             AtualizarGrid();
+            //Seleciona o campo de pesquisa
+            cmb_pesquisar.SelectedIndex = 0;
         }
 
         private void AtualizarGrid()
@@ -135,10 +137,37 @@ namespace M17A_ProjetoModelo_12T_2026_27.Leitores
         //Pesquisar
         private void btn_pesquisar_Click(object sender, EventArgs e)
         {
+            Pesquisar();
+        }
+        //Pesquisa um leitor com base no campo escolhido e o texto introduzido
+        private void Pesquisar()
+        {
             string campo = cmb_pesquisar.Text;
             string texto = tb_pesquisar.Text;
             c_leitor pesquisar= new c_leitor(bd);
+            dgv_leitores.DataSource = pesquisar.pesquisar(campo, texto);
+        }
+        //Faz o refresh da pesquisa quando altera o texto da textbox
+        private void tb_pesquisar_TextChanged(object sender, EventArgs e)
+        {
+            Pesquisar();   
+        }
+        //Faz o refresh da pesquisa quando altera o campo na combobox
+        private void cmb_pesquisar_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            Pesquisar();
+        }
 
+        private void btn_imprimir_Click(object sender, EventArgs e)
+        {
+            printDocument1.DefaultPageSettings.Landscape = true;
+            printPreviewDialog1.ShowDialog();
+        }
+
+        private void printDocument1_PrintPage(object sender, System.Drawing.Printing.PrintPageEventArgs e)
+        {
+            Impressora i = new Impressora();
+            i.imprimeGrelha(printDocument1, e, dgv_leitores);
         }
     }
 }
