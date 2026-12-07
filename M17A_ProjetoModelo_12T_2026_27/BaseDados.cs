@@ -38,6 +38,7 @@ namespace M17A_ProjetoModelo_12T_2026_27
                 //estabelecer a ligação à bd que já existe
                 ligacaoBD = new SqlConnection(strligacao);
                 ligacaoBD.Open();
+                CriarTabelas(); //Para garantir que todas as tabelas existem
                 ligacaoBD.ChangeDatabase(this.NomeBD);
             }
         }
@@ -71,9 +72,27 @@ namespace M17A_ProjetoModelo_12T_2026_27
             //Selecionar a base de dados
             ligacaoBD.ChangeDatabase(this.NomeBD);
             //criar a tabela livros
+            string sql = @"
+                IF (OBJECT_ID('Livros') IS NULL)
+                BEGIN
+                    CREATE TABLE Livros(
+                        id INT IDENTITY PRIMARY KEY,
+                        ISBN CHAR(13) NOT NULL CHECK (LEN(ISBN)=13), 
+                        Titulo varchar(40) NOT NULL CHECK (LEN(Titulo)>=2),
+                        Autor varchar(40) NOT NULL CHECK (LEN(Autor)>=3),
+                        Tipo VARCHAR(20) NOT NULL,
+                        DataEntrada Date DEFAUlT (GETDATE()) CHECK (DataEntrada<=GETDATE()),
+                        Estado VARCHAR(250) DEFAULT ('Bom estado'),
+                        Disponivel BIT DEFAULT (1)
+                    )
+                END
+            ";
+            SqlCommand comando = new SqlCommand(sql, ligacaoBD);
+            comando.ExecuteNonQuery();
+            comando.Dispose();
 
             //criar a tabela leitores
-            string sql = @"
+            sql = @"
                 IF (OBJECT_ID('Leitores') IS NULL)
                 BEGIN
                     CREATE TABLE Leitores(
@@ -85,9 +104,10 @@ namespace M17A_ProjetoModelo_12T_2026_27
                     )
                 END
             ";
-            SqlCommand comando = new SqlCommand(sql, ligacaoBD);
+            comando = new SqlCommand(sql, ligacaoBD);
             comando.ExecuteNonQuery();
             comando.Dispose();
+
             //criar a tabela emprestimos
         }
         //Função para executar consultas de ação (update/delete/insert/create(
