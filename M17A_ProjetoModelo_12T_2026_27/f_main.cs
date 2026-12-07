@@ -1,4 +1,5 @@
 ﻿using M17A_ProjetoModelo_12T_2026_27.Leitores;
+using M17A_ProjetoModelo_12T_2026_27.Livros;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -29,6 +30,12 @@ namespace M17A_ProjetoModelo_12T_2026_27
             
             f.Show();
 
+        }
+
+        private void livrosToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            f_livro f = new f_livro(bd);
+            f.Show();
         }
     }
 }
