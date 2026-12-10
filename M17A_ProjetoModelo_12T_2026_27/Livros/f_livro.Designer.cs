@@ -45,12 +45,15 @@
             this.label2 = new System.Windows.Forms.Label();
             this.tb_isbn = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
+            this.pb_capa = new System.Windows.Forms.PictureBox();
+            this.btn_procurar = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dgv_livros)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pb_capa)).BeginInit();
             this.SuspendLayout();
             // 
             // btn_editar
             // 
-            this.btn_editar.Location = new System.Drawing.Point(608, 326);
+            this.btn_editar.Location = new System.Drawing.Point(812, 354);
             this.btn_editar.Name = "btn_editar";
             this.btn_editar.Size = new System.Drawing.Size(154, 35);
             this.btn_editar.TabIndex = 26;
@@ -59,7 +62,7 @@
             // 
             // btn_apagar
             // 
-            this.btn_apagar.Location = new System.Drawing.Point(377, 326);
+            this.btn_apagar.Location = new System.Drawing.Point(609, 354);
             this.btn_apagar.Name = "btn_apagar";
             this.btn_apagar.Size = new System.Drawing.Size(188, 35);
             this.btn_apagar.TabIndex = 25;
@@ -81,9 +84,9 @@
             // 
             // btn_adicionar
             // 
-            this.btn_adicionar.Location = new System.Drawing.Point(30, 328);
+            this.btn_adicionar.Location = new System.Drawing.Point(379, 354);
             this.btn_adicionar.Name = "btn_adicionar";
-            this.btn_adicionar.Size = new System.Drawing.Size(300, 34);
+            this.btn_adicionar.Size = new System.Drawing.Size(203, 34);
             this.btn_adicionar.TabIndex = 23;
             this.btn_adicionar.Text = "Adicionar";
             this.btn_adicionar.UseVisualStyleBackColor = true;
@@ -94,7 +97,7 @@
             this.ckb_disponivel.AutoSize = true;
             this.ckb_disponivel.Checked = true;
             this.ckb_disponivel.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.ckb_disponivel.Location = new System.Drawing.Point(121, 308);
+            this.ckb_disponivel.Location = new System.Drawing.Point(121, 290);
             this.ckb_disponivel.Name = "ckb_disponivel";
             this.ckb_disponivel.Size = new System.Drawing.Size(77, 17);
             this.ckb_disponivel.TabIndex = 22;
@@ -129,7 +132,7 @@
             this.tb_estado.MaxLength = 50;
             this.tb_estado.Multiline = true;
             this.tb_estado.Name = "tb_estado";
-            this.tb_estado.Size = new System.Drawing.Size(210, 51);
+            this.tb_estado.Size = new System.Drawing.Size(210, 33);
             this.tb_estado.TabIndex = 19;
             // 
             // tb_autor
@@ -210,11 +213,33 @@
             this.label1.TabIndex = 10;
             this.label1.Text = "ISBN";
             // 
+            // pb_capa
+            // 
+            this.pb_capa.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
+            this.pb_capa.Location = new System.Drawing.Point(30, 319);
+            this.pb_capa.Name = "pb_capa";
+            this.pb_capa.Size = new System.Drawing.Size(127, 85);
+            this.pb_capa.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pb_capa.TabIndex = 27;
+            this.pb_capa.TabStop = false;
+            // 
+            // btn_procurar
+            // 
+            this.btn_procurar.Location = new System.Drawing.Point(202, 385);
+            this.btn_procurar.Name = "btn_procurar";
+            this.btn_procurar.Size = new System.Drawing.Size(118, 20);
+            this.btn_procurar.TabIndex = 28;
+            this.btn_procurar.Text = "...";
+            this.btn_procurar.UseVisualStyleBackColor = true;
+            this.btn_procurar.Click += new System.EventHandler(this.btn_procurar_Click);
+            // 
             // f_livro
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(997, 417);
+            this.Controls.Add(this.btn_procurar);
+            this.Controls.Add(this.pb_capa);
             this.Controls.Add(this.btn_editar);
             this.Controls.Add(this.btn_apagar);
             this.Controls.Add(this.dgv_livros);
@@ -234,7 +259,9 @@
             this.Controls.Add(this.label1);
             this.Name = "f_livro";
             this.Text = "f_livro";
+            this.Load += new System.EventHandler(this.f_livro_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dgv_livros)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pb_capa)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -259,5 +286,7 @@
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.TextBox tb_isbn;
         private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.PictureBox pb_capa;
+        private System.Windows.Forms.Button btn_procurar;
     }
 }
