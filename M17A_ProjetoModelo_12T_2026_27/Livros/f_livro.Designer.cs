@@ -59,6 +59,7 @@
             this.btn_editar.TabIndex = 26;
             this.btn_editar.Text = "Editar";
             this.btn_editar.UseVisualStyleBackColor = true;
+            this.btn_editar.Click += new System.EventHandler(this.btn_editar_Click);
             // 
             // btn_apagar
             // 
@@ -259,7 +260,6 @@
             this.Controls.Add(this.label1);
             this.Name = "f_livro";
             this.Text = "f_livro";
-            this.Load += new System.EventHandler(this.f_livro_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dgv_livros)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pb_capa)).EndInit();
             this.ResumeLayout(false);

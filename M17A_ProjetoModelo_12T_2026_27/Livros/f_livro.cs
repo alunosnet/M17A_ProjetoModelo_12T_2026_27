@@ -30,6 +30,8 @@ namespace M17A_ProjetoModelo_12T_2026_27.Livros
             novo.tipo = cmb_tipo.Text;
             novo.data_entrada = dtp_data_entrada.Value;
             novo.estado = tb_estado.Text;
+            //10-12-2026: erro corrigido
+            novo.disponivel=ckb_disponivel.Checked;
             string erros = novo.validar();
             if (erros != "")
             {
@@ -38,13 +40,22 @@ namespace M17A_ProjetoModelo_12T_2026_27.Livros
             }
             novo.adicionar();
             AtualizaGrid();
-            //limpar form
             //guardar capa
-            if (pb_capa.Tag.ToString()!="")
+            if (pb_capa.Tag!=null)
             {
-                string pasta = Utils.PastaDoPrograma("M17A_12T_TrabalhoModelo") + @"\" + novo.isbn;
-
+                string nome_ficheiro= Utils.PastaDoPrograma("M17A_12T_TrabalhoModelo") + @"\" + novo.isbn;
+                //verificar se existe um ficheiro para o mesmo isbn
+                if (File.Exists(nome_ficheiro))
+                {
+                    if (MessageBox.Show("Já existe uma capa com esse isbn. Pretende substituir?",
+                        "Confirmar",MessageBoxButtons.YesNo)== DialogResult.No)
+                    {
+                        return;
+                    }
+                }
+                File.Copy(pb_capa.Tag.ToString(), nome_ficheiro, true);
             }
+            LimparForm();
         }
         void AtualizaGrid()
         {
@@ -72,10 +83,49 @@ namespace M17A_ProjetoModelo_12T_2026_27.Livros
                 }
             }
         }
-
-        private void f_livro_Load(object sender, EventArgs e)
+        //Limpar os controlos do formulário
+        void LimparForm()
         {
+            tb_autor.Clear();
+            tb_estado.Clear();
+            tb_isbn.Clear();
+            tb_titulo.Clear();
+            cmb_tipo.SelectedIndex = -1;
+            pb_capa.Image = null;
+            pb_capa.Tag = null;
+            dtp_data_entrada.Value = DateTime.Now;
+        }
 
+        private void btn_editar_Click(object sender, EventArgs e)
+        {
+            //Verificar selecionou livro a editar
+            if (dgv_livros.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Selecione um livro");
+                return;
+            }
+            int id = int.Parse(dgv_livros.SelectedRows[0].Cells[0].Value.ToString());
+            c_livro livro = new c_livro(bd);
+            livro.listar(id);
+            f_editar_livro f = new f_editar_livro();
+            f.tb_autor.Text = livro.autor;
+            f.tb_estado.Text = livro.estado;
+            f.tb_isbn.Text = livro.isbn;
+            f.tb_titulo.Text = livro.titulo;
+            f.dtp_data_entrada.Value = livro.data_entrada;
+            f.ckb_disponivel.Checked = livro.disponivel;
+            f.cmb_tipo.Text = livro.tipo;
+            string nome_ficheiro = Utils.PastaDoPrograma("M17A_12T_TrabalhoModelo") + @"\" + livro.isbn;
+            if (File.Exists(nome_ficheiro))
+            {
+                Stream stream = File.Open(nome_ficheiro, FileMode.Open, FileAccess.Read, FileShare.Delete);
+
+                f.pb_capa.Image = Image.FromStream(stream);
+                stream.Close();
+                f.pb_capa.Tag = nome_ficheiro;
+            }
+            f.ShowDialog(); //Porquê???????
+            //guardar_dados();
         }
     }
 }
