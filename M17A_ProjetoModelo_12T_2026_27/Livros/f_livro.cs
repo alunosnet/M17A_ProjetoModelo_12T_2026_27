@@ -124,8 +124,39 @@ namespace M17A_ProjetoModelo_12T_2026_27.Livros
                 stream.Close();
                 f.pb_capa.Tag = nome_ficheiro;
             }
-            f.ShowDialog(); //Porquê???????
-            //guardar_dados();
+            if( f.ShowDialog()==DialogResult.OK) //abre o form em modo modal
+                guardar_dados(f,id);
+        }
+        void guardar_dados(f_editar_livro f,int id)
+        {
+            c_livro editar = new c_livro(bd);
+            editar.id = id;
+            editar.autor = f.tb_autor.Text;
+            editar.data_entrada = f.dtp_data_entrada.Value;
+            editar.disponivel = f.ckb_disponivel.Checked;
+            editar.estado = f.tb_estado.Text;
+            editar.isbn= f.tb_isbn.Text;
+            editar.tipo=f.cmb_tipo.Text;
+            editar.titulo=f.tb_titulo.Text;
+            string erros = editar.validar();
+            if (erros !="")
+            {
+                MessageBox.Show(erros, "Erros");
+                return;
+            }
+            editar.atualizar();
+            if (f.pb_capa.Tag!=null)
+            {
+                string temp=f.pb_capa.Tag.ToString();
+                string ficheiro = Utils.PastaDoPrograma("M17A_12T_TrabalhoModelo") + @"\" + editar.isbn;
+                if (File.Exists(temp))
+                {
+                    //dá erro se a capa existir e não mudar de capa
+                    if (temp!=ficheiro)
+                        File.Copy(temp, ficheiro, true);  
+                }
+            }
+            AtualizaGrid();
         }
     }
 }
