@@ -69,6 +69,7 @@
             this.btn_apagar.TabIndex = 25;
             this.btn_apagar.Text = "Apagar";
             this.btn_apagar.UseVisualStyleBackColor = true;
+            this.btn_apagar.Click += new System.EventHandler(this.btn_apagar_Click);
             // 
             // dgv_livros
             // 

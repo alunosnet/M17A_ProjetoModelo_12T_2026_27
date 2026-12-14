@@ -124,7 +124,7 @@ namespace M17A_ProjetoModelo_12T_2026_27.Livros
                 stream.Close();
                 f.pb_capa.Tag = nome_ficheiro;
             }
-            if( f.ShowDialog()==DialogResult.OK) //abre o form em modo modal
+            if (f.ShowDialog() == DialogResult.OK)  //abre o form em modo modal
                 guardar_dados(f,id);
         }
         void guardar_dados(f_editar_livro f,int id)
@@ -144,7 +144,7 @@ namespace M17A_ProjetoModelo_12T_2026_27.Livros
                 MessageBox.Show(erros, "Erros");
                 return;
             }
-            editar.atualizar();
+            editar.editar();
             if (f.pb_capa.Tag!=null)
             {
                 string temp=f.pb_capa.Tag.ToString();
@@ -156,6 +156,30 @@ namespace M17A_ProjetoModelo_12T_2026_27.Livros
                         File.Copy(temp, ficheiro, true);  
                 }
             }
+            AtualizaGrid();
+        }
+
+        private void btn_apagar_Click(object sender, EventArgs e)
+        {
+            //Verificar selecionou livro a editar
+            if (dgv_livros.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Selecione um livro");
+                return;
+            }
+            int id = int.Parse(dgv_livros.SelectedRows[0].Cells[0].Value.ToString());
+            //confirmar com messagebox que pretende apagar?
+            if (MessageBox.Show("Tem a certeza que predente apagar o livro com id=" + id, "Confirmar",
+                MessageBoxButtons.YesNo) == DialogResult.No)
+                return;
+            c_livro livro = new c_livro(bd);
+            livro.id = id;
+            livro.listar(id);
+            livro.apagar();
+            //apagar capa
+            string capa = Utils.PastaDoPrograma("M17A_12T_TrabalhoModelo") + @"\" + livro.isbn;
+            if (File.Exists(capa))
+                File.Delete(capa);
             AtualizaGrid();
         }
     }

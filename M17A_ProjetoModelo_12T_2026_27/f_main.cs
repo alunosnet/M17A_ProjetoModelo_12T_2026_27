@@ -37,5 +37,25 @@ namespace M17A_ProjetoModelo_12T_2026_27
             f_livro f = new f_livro(bd);
             f.Show();
         }
+        //Editar->Empréstimos
+        private void empréstimosToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+        }
+        //Toolstrip -> Empréstimos
+        private void toolStripButton3_Click(object sender, EventArgs e)
+        {
+
+        }
+        //Toolstrip -> Leitores
+        private void toolStripButton1_Click(object sender, EventArgs e)
+        {
+
+        }
+        //Toolstrip -> livros
+        private void toolStripButton2_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

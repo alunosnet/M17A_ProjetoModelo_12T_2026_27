@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace M17A_ProjetoModelo_12T_2026_27.Livros
 {
-    internal class c_livro
+    internal class c_livro : icrud
     {
         public int id;
         public string isbn;
@@ -46,7 +46,7 @@ namespace M17A_ProjetoModelo_12T_2026_27.Livros
         }
 
 
-        public void atualizar()
+        public void editar()
         {
             string sql = $@"UPDATE Livros SET ISBN=@ISBN,TITULO=@TITULO,AUTOR=@AUTOR
                             ,DATAENTRADA=@DATAENTRADA,TIPO=@TIPO,
@@ -216,6 +216,7 @@ namespace M17A_ProjetoModelo_12T_2026_27.Livros
         }
         public DataTable listar()
         {
+
             DataTable dados = bd.consultaSQL("SELECT * FROM Livros");
             return dados;
         }
