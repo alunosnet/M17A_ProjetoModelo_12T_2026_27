@@ -214,11 +214,25 @@ namespace M17A_ProjetoModelo_12T_2026_27.Livros
             this.disponivel = bool.Parse(dados.Rows[0]["disponivel"].ToString());
 
         }
+        //Devolve todos os livros
         public DataTable listar()
         {
 
             DataTable dados = bd.consultaSQL("SELECT * FROM Livros");
             return dados;
+        }
+        //Devolve os livros que estão disponíveis
+        public DataTable listar_disponiveis()
+        {
+
+            DataTable dados = bd.consultaSQL("SELECT * FROM Livros WHERE disponivel=1");
+            return dados;
+        }
+        //muda o estado do livro com base no id
+        internal void mudarestado(bool novoestado)
+        {
+            string sql="UPDATE Livros SET disponivel="+(novoestado==true?1:0) + " WHERE id="+this.id;
+            bd.ExecutarSQL(sql);
         }
     }
 }

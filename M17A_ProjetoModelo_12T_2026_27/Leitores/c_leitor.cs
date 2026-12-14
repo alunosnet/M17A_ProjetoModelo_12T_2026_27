@@ -185,5 +185,12 @@ namespace M17A_ProjetoModelo_12T_2026_27.Leitores
         {
             return nome + $" - {id}";
         }
+
+        internal DataTable listar_disponiveis()
+        {
+            string sql = "SELECT * FROM Leitores WHERE Estado=1";
+            DataTable dados = bd.consultaSQL(sql);
+            return dados;
+        }
     }
 }

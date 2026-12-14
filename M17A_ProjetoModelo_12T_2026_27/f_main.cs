@@ -1,4 +1,5 @@
-﻿using M17A_ProjetoModelo_12T_2026_27.Leitores;
+﻿using M17A_ProjetoModelo_12T_2026_27.Emprestimos;
+using M17A_ProjetoModelo_12T_2026_27.Leitores;
 using M17A_ProjetoModelo_12T_2026_27.Livros;
 using System;
 using System.Collections.Generic;
@@ -40,22 +41,26 @@ namespace M17A_ProjetoModelo_12T_2026_27
         //Editar->Empréstimos
         private void empréstimosToolStripMenuItem_Click(object sender, EventArgs e)
         {
-
+            f_emprestimo f=new f_emprestimo(bd);
+            f.Show();
         }
         //Toolstrip -> Empréstimos
         private void toolStripButton3_Click(object sender, EventArgs e)
         {
-
+            f_emprestimo f = new f_emprestimo(bd);
+            f.Show();
         }
         //Toolstrip -> Leitores
         private void toolStripButton1_Click(object sender, EventArgs e)
         {
-
+            f_leitor f=new f_leitor(bd);
+            f.Show();
         }
         //Toolstrip -> livros
         private void toolStripButton2_Click(object sender, EventArgs e)
         {
-
+            f_livro f = new f_livro(bd);
+            f.Show();
         }
     }
 }

@@ -29,17 +29,17 @@
         private void InitializeComponent()
         {
             this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.groupBox2 = new System.Windows.Forms.GroupBox();
-            this.dgv_livros = new System.Windows.Forms.DataGridView();
-            this.btn_devolver = new System.Windows.Forms.Button();
-            this.cmb_livro = new System.Windows.Forms.ComboBox();
-            this.cmb_leitor = new System.Windows.Forms.ComboBox();
-            this.pb_capa = new System.Windows.Forms.PictureBox();
             this.btn_emprestar = new System.Windows.Forms.Button();
+            this.pb_capa = new System.Windows.Forms.PictureBox();
+            this.cmb_leitor = new System.Windows.Forms.ComboBox();
+            this.cmb_livro = new System.Windows.Forms.ComboBox();
+            this.groupBox2 = new System.Windows.Forms.GroupBox();
+            this.btn_devolver = new System.Windows.Forms.Button();
+            this.dgv_livros = new System.Windows.Forms.DataGridView();
             this.groupBox1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pb_capa)).BeginInit();
             this.groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgv_livros)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pb_capa)).BeginInit();
             this.SuspendLayout();
             // 
             // groupBox1
@@ -55,6 +55,44 @@
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Empréstimo";
             // 
+            // btn_emprestar
+            // 
+            this.btn_emprestar.Location = new System.Drawing.Point(57, 289);
+            this.btn_emprestar.Name = "btn_emprestar";
+            this.btn_emprestar.Size = new System.Drawing.Size(284, 28);
+            this.btn_emprestar.TabIndex = 3;
+            this.btn_emprestar.Text = "Emprestar";
+            this.btn_emprestar.UseVisualStyleBackColor = true;
+            this.btn_emprestar.Click += new System.EventHandler(this.btn_emprestar_Click);
+            // 
+            // pb_capa
+            // 
+            this.pb_capa.Location = new System.Drawing.Point(117, 101);
+            this.pb_capa.Name = "pb_capa";
+            this.pb_capa.Size = new System.Drawing.Size(146, 103);
+            this.pb_capa.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pb_capa.TabIndex = 2;
+            this.pb_capa.TabStop = false;
+            // 
+            // cmb_leitor
+            // 
+            this.cmb_leitor.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmb_leitor.FormattingEnabled = true;
+            this.cmb_leitor.Location = new System.Drawing.Point(42, 217);
+            this.cmb_leitor.Name = "cmb_leitor";
+            this.cmb_leitor.Size = new System.Drawing.Size(311, 21);
+            this.cmb_leitor.TabIndex = 1;
+            // 
+            // cmb_livro
+            // 
+            this.cmb_livro.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmb_livro.FormattingEnabled = true;
+            this.cmb_livro.Location = new System.Drawing.Point(33, 61);
+            this.cmb_livro.Name = "cmb_livro";
+            this.cmb_livro.Size = new System.Drawing.Size(321, 21);
+            this.cmb_livro.TabIndex = 0;
+            this.cmb_livro.SelectedIndexChanged += new System.EventHandler(this.cmb_livro_SelectedIndexChanged);
+            // 
             // groupBox2
             // 
             this.groupBox2.Controls.Add(this.btn_devolver);
@@ -66,14 +104,6 @@
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Devolução";
             // 
-            // dgv_livros
-            // 
-            this.dgv_livros.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgv_livros.Location = new System.Drawing.Point(37, 43);
-            this.dgv_livros.Name = "dgv_livros";
-            this.dgv_livros.Size = new System.Drawing.Size(447, 252);
-            this.dgv_livros.TabIndex = 0;
-            // 
             // btn_devolver
             // 
             this.btn_devolver.Location = new System.Drawing.Point(34, 317);
@@ -83,38 +113,13 @@
             this.btn_devolver.Text = "Devolver";
             this.btn_devolver.UseVisualStyleBackColor = true;
             // 
-            // cmb_livro
+            // dgv_livros
             // 
-            this.cmb_livro.FormattingEnabled = true;
-            this.cmb_livro.Location = new System.Drawing.Point(33, 61);
-            this.cmb_livro.Name = "cmb_livro";
-            this.cmb_livro.Size = new System.Drawing.Size(321, 21);
-            this.cmb_livro.TabIndex = 0;
-            // 
-            // cmb_leitor
-            // 
-            this.cmb_leitor.FormattingEnabled = true;
-            this.cmb_leitor.Location = new System.Drawing.Point(42, 217);
-            this.cmb_leitor.Name = "cmb_leitor";
-            this.cmb_leitor.Size = new System.Drawing.Size(311, 21);
-            this.cmb_leitor.TabIndex = 1;
-            // 
-            // pb_capa
-            // 
-            this.pb_capa.Location = new System.Drawing.Point(117, 101);
-            this.pb_capa.Name = "pb_capa";
-            this.pb_capa.Size = new System.Drawing.Size(146, 103);
-            this.pb_capa.TabIndex = 2;
-            this.pb_capa.TabStop = false;
-            // 
-            // btn_emprestar
-            // 
-            this.btn_emprestar.Location = new System.Drawing.Point(57, 289);
-            this.btn_emprestar.Name = "btn_emprestar";
-            this.btn_emprestar.Size = new System.Drawing.Size(284, 28);
-            this.btn_emprestar.TabIndex = 3;
-            this.btn_emprestar.Text = "Emprestar";
-            this.btn_emprestar.UseVisualStyleBackColor = true;
+            this.dgv_livros.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgv_livros.Location = new System.Drawing.Point(37, 43);
+            this.dgv_livros.Name = "dgv_livros";
+            this.dgv_livros.Size = new System.Drawing.Size(447, 252);
+            this.dgv_livros.TabIndex = 0;
             // 
             // f_emprestimo
             // 
@@ -126,9 +131,9 @@
             this.Name = "f_emprestimo";
             this.Text = "Empréstimos e devoluções";
             this.groupBox1.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.pb_capa)).EndInit();
             this.groupBox2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dgv_livros)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pb_capa)).EndInit();
             this.ResumeLayout(false);
 
         }

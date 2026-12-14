@@ -109,6 +109,23 @@ namespace M17A_ProjetoModelo_12T_2026_27
             comando.Dispose();
 
             //criar a tabela emprestimos
+            sql = @"
+                IF (OBJECT_ID('Emprestimos') IS NULL)
+                BEGIN
+                    CREATE TABLE Emprestimos(
+                        id INT IDENTITY PRIMARY KEY,
+                        id_livro INT REFERENCES Livros(id),
+                        id_leitor INT REFERENCES Leitores(id),
+                        Data_Emp DATE NOT NULL DEFAULT (GETDATE()),
+                        Data_Dev DATE,
+                        Estado BIT DEFAULT (1),
+                        Obs VARCHAR(250)
+                    )
+                END
+            ";
+            comando = new SqlCommand(sql, ligacaoBD);
+            comando.ExecuteNonQuery();
+            comando.Dispose();
         }
         //Função para executar consultas de ação (update/delete/insert/create(
         public void ExecutarSQL(string sql,List<SqlParameter> parametros=null)
